@@ -56,6 +56,6 @@
 .capText  { font-size: 0.9375rem; line-height: 1.625; color: var(--text-secondary); }
 
 @media (max-width: 1023px) {
-  .inner { grid-template-columns: 1fr; column-gap: 0; }
+  .inner { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   .leftCol, .rightCol { grid-column: 1 / -1; }
 }
