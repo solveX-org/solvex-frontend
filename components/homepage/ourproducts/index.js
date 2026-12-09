@@ -1,75 +1,28 @@
-'use client'
-import ProductCard from './ProductCard'
+import Link from 'next/link'
+import WorkCard from '@/components/portfolio/WorkCard'
+import { getWork, featuredOf } from '@/components/portfolio/lib'
 import style from './products.module.css'
-import { useRef, useState, useEffect } from 'react'
-import { motion, useInView } from 'framer-motion'
-import axios from 'axios'
-import { API } from '@/utils/api'
 
-const apiLink = `${API}/products/`
-
-function OurProducts() {
-  const sectionRef = useRef(null)
-  const isInView = useInView(sectionRef, { once: true, amount: 0.1 })
-  const [productData, setProductData] = useState([])
-  const [errorMessage, setErrorMessage] = useState(null)
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(apiLink)
-        setProductData(response.data)
-      } catch (error) {
-        setErrorMessage('Unable to load products. Please try again later.')
-      }
-    }
-    fetchData()
-  }, [])
+// Selected work: items flagged `featured` in the admin, or the first three until any are flagged.
+async function OurProducts() {
+  const all = await getWork()
+  const selected = featuredOf(all, 6)
 
   return (
-    <section className={style.container} id='product' ref={sectionRef}>
-      <div className={`width ${style.header}`}>
-        <motion.p
-          className='title'
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}>
-          Our Products
-        </motion.p>
-        <motion.h2
-          className={style.heading}
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}>
-          Tools Built to <span className={style.accent}>Make Life Easier</span>
-        </motion.h2>
-      </div>
-
-      {errorMessage && (
-        <div className='width'>
-          <p className={style.errorMsg}>{errorMessage}</p>
-        </div>
-      )}
-
-      {productData.length > 0 && (
-        <div className={style.marqueeOuter}>
-          <div className={style.marqueeTrack}>
-            {/* Render twice — CSS animation moves -50% so only one copy is visible at a time */}
-            {[...productData, ...productData].map((data, index) => (
-              <div
-                key={index}
-                className={style.slide}
-                aria-hidden={index >= productData.length}>
-                <ProductCard
-                  img={data.get_logo_absolute_url}
-                  alt={data.name}
-                  name={data.name}
-                  url={data.url} />
-              </div>
-            ))}
+    <section className={style.container} id='product'>
+      <div className='width'>
+        <div className={style.head}>
+          <div>
+            <p className='title' style={{ textAlign: 'left' }}>Selected work</p>
+            <h2 className={style.heading}>Products we build, <span className='hl'>and work we share.</span></h2>
+            <p className={style.lead}>Our own products, open source projects and software built for others.</p>
           </div>
+          <Link href='/portfolio' className='btn2'>View portfolio →</Link>
         </div>
-      )}
+        {selected.length > 0 && (
+          <div className={style.grid}>{selected.map((p) => <WorkCard key={p.slug || p.name} p={p} />)}</div>
+        )}
+      </div>
     </section>
   )
 }

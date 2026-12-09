@@ -2,9 +2,9 @@ import Nav from '@/components/common/nav/nav'
 import Footer from '@/components/common/footer/index'
 import BlogCard from '@/components/blog/BlogCard'
 import style from '@/components/blog/blog.module.css'
-import { API } from '@/utils/api'
+import { BLOG_API } from '@/utils/api'
 
-const apiLink = `${API}/blog/`
+const apiLink = `${BLOG_API}/blog/`
 
 async function getPosts() {
   try {
@@ -17,8 +17,8 @@ async function getPosts() {
 }
 
 export const metadata = {
-  title: 'Blog | SolveX',
-  description: 'Insights, updates and stories from the SolveX team.',
+  title: 'Blog | solveX',
+  description: 'Insights, updates and stories from the solveX team.',
 }
 
 export default async function BlogPage() {
@@ -27,14 +27,16 @@ export default async function BlogPage() {
   return (
     <>
       <Nav />
-      <main className={style.page}>
-        <div className='width'>
-          <div className={style.pageHeader}>
-            <p className='title'>Our Blog</p>
-            <h1 className={style.heading}>Insights & Updates</h1>
-            <p className={style.subheading}>Stories, ideas, and news from the SolveX team.</p>
+      <main>
+        <section className='ph'>
+          <div className='hairline-grid' aria-hidden />
+          <div className='width'>
+            <p className='title' style={{ textAlign: 'left' }}>Our Blog</p>
+            <h1 className='ph-title'>Insights &amp; <span className='hl'>updates.</span></h1>
+            <p className='ph-lead'>Stories, ideas, and news from the solveX team.</p>
           </div>
-
+        </section>
+        <div className={`width ${style.listWrap}`}>
           {posts.length === 0
             ? <p className={style.empty}>No posts yet. Check back soon.</p>
             : (

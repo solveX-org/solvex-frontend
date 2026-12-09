@@ -1,63 +1,67 @@
 import style from './footer.module.css'
 import ImageCont from '../images'
 import Link from 'next/link'
-import { IoLogoFacebook } from 'react-icons/io'
-import { FaSquareInstagram, FaSquarePinterest } from 'react-icons/fa6'
+import { FaInstagram, FaFacebook, FaLinkedin, FaBriefcase, FaPenNib, FaCircleInfo, FaCompass, FaLayerGroup, FaEnvelope, FaCode } from 'react-icons/fa6'
+
+const COLUMNS = [
+  { title: 'Company', links: [
+    { label: 'About', href: '/about', Icon: FaCircleInfo },
+    { label: 'Our Approach', href: '/approach', Icon: FaCompass },
+    { label: 'Careers', href: '/careers', Icon: FaBriefcase },
+    { label: 'Blog', href: '/blog', Icon: FaPenNib },
+    { label: 'Contact', href: '/contact', Icon: FaEnvelope },
+  ] },
+  { title: 'Explore', links: [
+    { label: 'Portfolio', href: '/portfolio', Icon: FaLayerGroup },
+    { label: 'Services', href: '/services', Icon: FaCode },
+  ] },
+]
+
+const SOCIALS = [
+  { label: 'Instagram', Icon: FaInstagram, href: 'https://www.instagram.com/solvexng' },
+  { label: 'Facebook', Icon: FaFacebook, href: 'https://www.facebook.com/solvexng/' },
+  { label: 'LinkedIn', Icon: FaLinkedin, href: 'https://www.linkedin.com/company/solvexng/' },
+]
 
 function Footer() {
   return (
     <footer className={style.container}>
       <div className={`width ${style.inner}`}>
-        <div className={style.top}>
-          {/* Brand */}
-          <div className={style.brand}>
-            <Link href='/'>
-              <ImageCont
-                src={'/images/logo.png'}
-                alt={'SolveX'}
-                style={style.logo} />
-            </Link>
-            <p className={style.tagline}>Crafting Solutions<br />That Put You First.</p>
-          </div>
-
-          {/* Nav */}
-          <nav className={style.nav}>
-            <ul className={style.navList}>
-              <li><Link href='#product'>Products</Link></li>
-              <li><Link href='/'>Terms &amp; Conditions</Link></li>
-              <li><Link href='#about'>About us</Link></li>
-              <li><Link href='#about'>Services</Link></li>
-            </ul>
-          </nav>
-
-          {/* Socials */}
-          <div className={style.socialsCol}>
-            <p className={style.followLabel}>Follow us</p>
-            <ul className={style.socials}>
-              <li>
-                <a target='_blank' rel='noreferrer' href='https://www.instagram.com/solvexng?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==' aria-label='Instagram'>
-                  <FaSquareInstagram />
-                </a>
-              </li>
-              <li>
-                <a target='_blank' rel='noreferrer' href='https://www.facebook.com/solvexng/' aria-label='Facebook'>
-                  <IoLogoFacebook />
-                </a>
-              </li>
-              <li>
-                <a target='_blank' rel='noreferrer' href='https://www.pinterest.com/solveXng/' aria-label='Pinterest'>
-                  <FaSquarePinterest />
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div className={style.brand}>
+          <Link href='/'>
+            <ImageCont src={'/images/logo.png'} alt={'solveX'} style={style.logo} />
+          </Link>
+          <p className={style.tagline}>Crafting solutions that put you first.</p>
+          <a href='mailto:solutions@solvexng.com' className={style.mail}>solutions@solvexng.com</a>
         </div>
 
-        <div className={style.divider} />
+        {COLUMNS.map((c) => (
+          <nav key={c.title} className={style.col} aria-label={c.title}>
+            <h3 className='eyebrow'>{c.title}</h3>
+            <ul>
+              {c.links.map(({ label, href, Icon }) => (
+                <li key={label}><Link href={href}><Icon aria-hidden />{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
 
-        <p className={style.copyright}>
-          Copyright &copy; solveX {new Date().getFullYear()}. All rights reserved.
-        </p>
+        <div className={style.col}>
+          <h3 className='eyebrow'>Follow</h3>
+          <ul>
+            {SOCIALS.map(({ label, Icon, href }) => (
+              <li key={label}>
+                <a target='_blank' rel='noreferrer' href={href}><Icon aria-hidden />{label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className={style.barWrap}>
+        <div className={`width ${style.bar}`}>
+          <p>&copy; {new Date().getFullYear()} solveX. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   )

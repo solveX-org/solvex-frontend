@@ -41,9 +41,7 @@
 .coverFallback {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg,
-    rgba(254, 113, 49, 0.12) 0%,
-    rgba(43, 67, 213, 0.08) 100%);
+  background: #f5f5f7;
 }
 
 /* ── Post header ───────────────────────────────────── */

@@ -54,12 +54,13 @@ function ContactUs() {
         <Reveal className={style.left}>
           <p className={style.sectionLabel}>Contact us</p>
           <h2 className={style.heading}>
-            Got a question?<br />
-            <span className={style.orange}>Let&apos;s talk.</span>
+            Got a question? Let&apos;s talk.
           </h2>
           <p className={style.subtext}>
             We&apos;re here to help you find the right solution. Reach out and we&apos;ll get back to you as soon as possible.
           </p>
+          <a href='#book' className='btn1' style={{ marginBottom: '1.5rem' }}>Book a 30-minute call →</a>
+          <br />
           <div className={style.infoCard}>
             <span className={style.infoLabel}>Response time</span>
             <span className={style.infoValue}>Within 24 hours</span>

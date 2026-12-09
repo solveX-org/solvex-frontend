@@ -1,4 +1,10 @@
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: '/work', destination: '/portfolio', permanent: false },
+      { source: '/work/:slug', destination: '/portfolio/:slug', permanent: false },
+    ]
+  },
   images: {
     remotePatterns: [
       {

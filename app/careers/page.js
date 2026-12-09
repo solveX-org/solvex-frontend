@@ -1,10 +1,11 @@
 import Nav from '@/components/common/nav/nav'
+import CtaBand from '@/components/common/CtaBand'
 import Footer from '@/components/common/footer/index'
 import JobCard from '@/components/careers/JobCard'
 import style from '@/components/careers/careers.module.css'
-import { API } from '@/utils/api'
+import { CAREERS_API } from '@/utils/api'
 
-const apiLink = `${API}/careers/`
+const apiLink = `${CAREERS_API}/careers/`
 
 async function getJobs() {
   try {
@@ -17,8 +18,8 @@ async function getJobs() {
 }
 
 export const metadata = {
-  title: 'Careers | SolveX',
-  description: 'Join the SolveX team. See our open roles.',
+  title: 'Careers | solveX',
+  description: 'Join the solveX team. See our open roles.',
 }
 
 export default async function CareersPage() {
@@ -27,19 +28,22 @@ export default async function CareersPage() {
   return (
     <>
       <Nav />
-      <main className={style.page}>
-        <div className='width'>
-          <div className={style.pageHeader}>
-            <p className='title'>Careers</p>
-            <h1 className={style.heading}>Build with us</h1>
-            <p className={style.subheading}>Help us solve real problems. See where you could fit.</p>
+      <main>
+        <section className='ph'>
+          <div className='hairline-grid' aria-hidden />
+          <div className='width'>
+            <p className='title' style={{ textAlign: 'left' }}>Careers</p>
+            <h1 className='ph-title'>Build with <span className='hl'>us.</span></h1>
+            <p className='ph-lead'>Help us solve real problems. See where you could fit.</p>
           </div>
-
+        </section>
+        <div className={`width ${style.listWrap}`}>
           {jobs.length === 0
             ? <p className={style.empty}>No open roles right now. Check back soon.</p>
             : <div className={style.list}>{jobs.map(job => <JobCard key={job.slug} job={job} />)}</div>}
         </div>
       </main>
+      <CtaBand title='Don&apos;t see your role? Say hello.' />
       <Footer />
     </>
   )

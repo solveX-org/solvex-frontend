@@ -9,7 +9,7 @@ export default function PostForm({ initial = {}, onSubmit, loading }) {
   const [form, setForm] = useState({
     title: initial.title || '',
     excerpt: initial.excerpt || '',
-    author: initial.author || 'SolveX Team',
+    author: initial.author || 'solveX Team',
     is_published: initial.is_published || false,
     body: initial.body || '',
   })

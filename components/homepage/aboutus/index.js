@@ -39,9 +39,6 @@ const capabilities = [
 
 /* ── About ────────────────────────────────────────── */
 function About() {
-  const headingRef = useRef(null)
-  const isHeadingInView = useInView(headingRef, { once: true, amount: 0.35 })
-
   return (
     <section className={style.container} id='about'>
       <div className={`width ${style.inner}`}>
@@ -52,46 +49,13 @@ function About() {
             <p className='title' style={{ textAlign: 'left' }}>About us</p>
           </Reveal>
 
-          <h2 ref={headingRef} className={style.heading}>
-            <span className={style.headLine}>
-              {['Making', 'Living', 'Easy.'].map((word, i) => (
-                <span key={i} style={{ display: 'inline-block', overflow: 'hidden', marginRight: '0.28em' }}>
-                  <motion.span
-                    style={{ display: 'inline-block' }}
-                    initial={{ y: '110%' }}
-                    animate={isHeadingInView ? { y: 0 } : {}}
-                    transition={{ duration: 0.7, delay: i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}>
-                    {word}
-                  </motion.span>
-                </span>
-              ))}
-            </span>
-            <span className={style.headLine}>
-              <span style={{ display: 'inline-block', overflow: 'hidden', marginRight: '0.28em' }}>
-                <motion.span
-                  style={{ display: 'inline-block' }}
-                  initial={{ y: '110%' }}
-                  animate={isHeadingInView ? { y: 0 } : {}}
-                  transition={{ duration: 0.7, delay: 0.33, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className={style.blue}>
-                  One Product
-                </motion.span>
-              </span>
-              <span style={{ display: 'inline-block', overflow: 'hidden' }}>
-                <motion.span
-                  style={{ display: 'inline-block' }}
-                  initial={{ y: '110%' }}
-                  animate={isHeadingInView ? { y: 0 } : {}}
-                  transition={{ duration: 0.7, delay: 0.48, ease: [0.25, 0.46, 0.45, 0.94] }}>
-                  at a Time.
-                </motion.span>
-              </span>
-            </span>
+          <h2 className={style.heading}>
+            Making living easy. <span className={style.blue}>One product at a time.</span>
           </h2>
 
           <Reveal delay={0.2}>
             <p className={style.body}>
-              At SolveX, we invite you to embark on a journey of transformative experiences, where technology meets purpose and innovation meets you. Explore our products and find the one that fits your life.
+              At solveX, we invite you to embark on a journey of transformative experiences, where technology meets purpose and innovation meets you. Explore our products and find the one that fits your life.
             </p>
           </Reveal>
 
@@ -99,6 +63,7 @@ function About() {
             <Link href='#product' className='btn1'>
               View Products →
             </Link>
+            <Link href='/about' className='btn2' style={{ marginLeft: '0.75rem' }}>About us</Link>
           </Reveal>
         </div>
 

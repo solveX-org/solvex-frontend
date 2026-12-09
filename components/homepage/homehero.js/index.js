@@ -1,140 +1,106 @@
 'use client'
-import ImageCont from '@/components/common/images'
 import style from './homehero.module.css'
 import Link from 'next/link'
 import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
+import axios from 'axios'
+import { PRODUCTS_API } from '@/utils/api'
+import ImageCont from '@/components/common/images'
+import { slugOf, featuredOf } from '@/components/portfolio/lib'
 
 /* ── Animated counter ─────────────────────────────────────── */
 function CountUp({ end, suffix = '' }) {
   const [count, setCount] = useState(0)
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true })
 
+  // Hero is above the fold, so count on mount (an in-view check left it stuck at 0).
   useEffect(() => {
-    if (!isInView) return
-    let start = 0
-    const step = end / 60
-    const tick = () => {
-      start += step
-      if (start >= end) { setCount(end); return }
-      setCount(Math.floor(start))
-      requestAnimationFrame(tick)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setCount(end); return }
+    let raf, t0
+    const tick = (t) => {
+      t0 ??= t
+      const p = Math.min((t - t0) / 1200, 1)
+      setCount(Math.round(end * (1 - (1 - p) ** 3)))
+      if (p < 1) raf = requestAnimationFrame(tick)
     }
-    requestAnimationFrame(tick)
-  }, [isInView, end])
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [end])
 
-  return <span ref={ref}>{count}{suffix}</span>
-}
-
-/* ── Word-by-word slide-up reveal ─────────────────────────── */
-function WordReveal({ text, delay = 0, className }) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, amount: 0.3 })
-  return (
-    <span ref={ref} className={className} aria-label={text}>
-      {text.split(' ').map((word, i) => (
-        <span key={i} style={{ display: 'inline-block', overflow: 'hidden', marginRight: '0.28em' }}>
-          <motion.span
-            style={{ display: 'inline-block' }}
-            initial={{ y: '115%' }}
-            animate={isInView ? { y: 0 } : {}}
-            transition={{ duration: 0.75, delay: delay + i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}>
-            {word}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  )
+  return <span>{count}{suffix}</span>
 }
 
 /* ── Hero ───────────────────────────────────────────────────── */
+const rise = (d) => ({ '--d': `${d}s` })
+
 function Hero() {
+  const [products, setProducts] = useState([])
+  const [active, setActive] = useState(0)
+  useEffect(() => {
+    axios.get(`${PRODUCTS_API}/products/`).then((r) => setProducts(featuredOf(r.data, 6))).catch(() => {})
+  }, [])
+
+  // Highlight steps down the product list like a live feed (skipped for reduced motion).
+  useEffect(() => {
+    if (products.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setActive((a) => (a + 1) % products.length), 2200)
+    return () => clearInterval(id)
+  }, [products.length])
+
   return (
     <section className={style.container}>
+      <div className={`hairline-grid ${style.grid}`} aria-hidden />
       <div className={`${style.inner} width`}>
-        {/* ── Left text column ── */}
         <div className={style.textCol}>
-          <motion.div
-            className={style.badge}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.2 }}>
+          <p className={`${style.badge} hero-rise`} style={rise(0)}>
             <span className={style.badgeDot} />
             Building the future of product innovation
-          </motion.div>
+          </p>
 
-          <h1 className={style.heading}>
-            <span className={style.headLine}>
-              <WordReveal text="Crafting" delay={0.35} />
-            </span>
-            <span className={style.headLine}>
-              <WordReveal text="Solutions" className={style.orange} delay={0.5} />
-              <WordReveal text="That" delay={0.6} />
-            </span>
-            <span className={style.headLine}>
-              <WordReveal text="Put You First." delay={0.72} />
-            </span>
+          <h1 className={`${style.heading} hero-rise`} style={rise(0.1)}>
+            Crafting solutions that <span className='hl'>put you first.</span>
           </h1>
 
-          <motion.p
-            className={style.subtitle}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.05 }}>
-            Fostering a world where every product innovation enriches every aspect of living.
-          </motion.p>
+          <p className={`${style.subtitle} hero-rise`} style={rise(0.2)}>
+            solveX designs and builds software products that make everyday life easier, and engineers custom software for teams who want it built to the same standard.
+          </p>
 
-          <motion.div
-            className={style.ctaRow}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.25 }}>
-            <Link href="#product" className={style.primaryBtn}>
-              Explore Products
-              <motion.span
-                className={style.arrow}
-                animate={{ x: [0, 5, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
-                →
-              </motion.span>
-            </Link>
-            <Link href="#about" className={style.ghostBtn}>
-              Learn more
-            </Link>
-          </motion.div>
+          <div className={`${style.ctaRow} hero-rise`} style={rise(0.3)}>
+            <Link href="#product" className="btn1">Explore Products →</Link>
+            <Link href="/about" className={style.textLink}>About solveX</Link>
+          </div>
 
-          <motion.div
-            className={style.stats}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 1.5 }}>
+          <div className={`${style.stats} hero-rise`} style={rise(0.4)}>
             {[
               { end: 5, suffix: '+', label: 'Products Built' },
               { end: 10, suffix: 'K+', label: 'Users Reached' },
               { end: 3, suffix: '+', label: 'Years Active' },
-            ].map((s, i) => (
-              <div key={i} className={style.statItem}>
+            ].map((s) => (
+              <div key={s.label} className={style.statItem}>
                 <span className={style.statNum}><CountUp end={s.end} suffix={s.suffix} /></span>
                 <span className={style.statLabel}>{s.label}</span>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
-        {/* ── Right image column ── */}
-        <motion.div
-          className={style.imgCol}
-          initial={{ opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}>
-          <div className={style.imgGlow} aria-hidden />
-          <ImageCont
-            src={'/images/laptoppresser.png'}
-            alt={'SolveX products on a laptop'}
-            style={style.imgContainer}
-            imagestyle={style.imgImage} />
-        </motion.div>
+
+        <div className={`${style.mock} hero-rise`} style={rise(0.25)} aria-label='solveX products'>
+          <div className={style.mockBar}>
+            <span className={style.mockTitle}>Our products</span>
+            <span className={style.live}><span className={style.badgeDot} />Live</span>
+          </div>
+          {(products.length ? products : [0, 1, 2, 3, 4, 5]).map((p, i) => p.name ? (
+            <Link key={p.name} href={`/portfolio/${slugOf(p)}`} className={`${style.mockRow} ${i === active ? style.mockOn : ''}`} style={{ '--d': `${0.35 + i * 0.12}s` }}>
+              <ImageCont src={p.get_logo_absolute_url} alt='' style={style.mockLogo} imagestyle={style.mockLogoImg} unoptimized={true} />
+              <span className={style.mockText}>
+                <span className={style.mockName}>{p.name}</span>
+                <span className={style.mockDesc}>{p.description}</span>
+              </span>
+              <span aria-hidden className={style.mockArrow}>→</span>
+            </Link>
+          ) : <div key={i} className={`${style.mockRow} ${style.skel}`} />)}
+          <Link href='/portfolio' className={style.mockAll}>View portfolio →</Link>
+        </div>
       </div>
     </section>
   )

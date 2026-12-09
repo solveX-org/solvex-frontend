@@ -2,14 +2,16 @@
    CONTACT — Apple-clean gray, editorial split layout
 ═══════════════════════════════════════════════════════ */
 .container {
-  background: #f5f5f7;
-  padding: 7rem 0 8rem;
+  background: #fff;
+  padding: 6rem 0;
+  border-top: 1px solid var(--border);
 }
+@media (min-width: 768px) { .container { padding: 8rem 0; } }
 
 .inner {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 5rem;
+  grid-template-columns: 5fr 7fr;
+  gap: 4rem 2.5rem;
   align-items: start;
 }
 
@@ -19,35 +21,33 @@
 }
 
 .sectionLabel {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: #FE7131;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
   text-transform: uppercase;
   display: block;
   margin-bottom: 0.8rem;
 }
 
 .heading {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 800;
   color: #1d1d1f;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   margin-bottom: 1.2rem;
 }
 
-.orange {
-  color: #FE7131;
-}
+.orange { color: #1d1d1f; }
 
 .subtext {
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
   font-weight: 400;
   color: #6e6e73;
-  line-height: 1.75;
+  line-height: 1.625;
   margin-bottom: 2rem;
-  max-width: 360px;
+  max-width: 28rem;
 }
 
 .infoCard {
@@ -56,16 +56,16 @@
   gap: 0.25rem;
   padding: 1.1rem 1.5rem;
   background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  border: 1px solid var(--border);
 }
 
 .infoLabel {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #aeaeb2;
+  color: #6e6e73;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
 }
 
 .infoValue {
@@ -77,10 +77,10 @@
 /* ── Right form column ─────────────────────────────── */
 .formCard {
   background: #ffffff;
-  border-radius: 20px;
+  border-radius: 24px;
   padding: 2.5rem;
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 20px 40px -30px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
 }
 
 .form {
@@ -125,9 +125,8 @@
 }
 
 .input:focus {
-  border-color: #FE7131;
+  border-color: #1d1d1f;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(254, 113, 49, 0.1);
   outline: none;
 }
 
@@ -145,22 +144,22 @@
   gap: 0.7rem;
   width: 100%;
   background: #FE7131;
-  color: #fff;
+  color: #1d1d1f;
   border: none;
-  border-radius: 980px;
-  padding: 1rem 2rem;
-  font-size: 0.95rem;
+  border-radius: 10px;
+  height: 3rem;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.28s ease;
+  transition: background-color 0.2s;
   margin-top: 0.2rem;
   font-family: inherit;
 }
 
 .submit:hover:not(:disabled) {
-  background: #e0601e;
-  transform: scale(1.02);
-  box-shadow: 0 8px 28px rgba(254, 113, 49, 0.35);
+  background: #1d1d1f;
+  color: #fff;
 }
 
 .submit:disabled {
@@ -180,18 +179,18 @@
 .successMsg {
   text-align: center;
   font-size: 0.9rem;
-  color: #2B43D5;
+  color: #1d1d1f;
   font-weight: 500;
   padding: 0.8rem;
-  background: rgba(43, 67, 213, 0.05);
-  border-radius: 8px;
-  border: 1px solid rgba(43, 67, 213, 0.12);
+  background: #f5f5f7;
+  border-radius: 10px;
+  border: 1px solid var(--border);
 }
 
 /* ═══════════════════════════════════════════════════════
    RESPONSIVE
 ═══════════════════════════════════════════════════════ */
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1023px) {
   .inner {
     grid-template-columns: 1fr;
     gap: 3rem;

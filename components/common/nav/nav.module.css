@@ -9,16 +9,16 @@
 }
 
 .blur {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom-color: rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
 .inner {
   display: flex;
   align-items: center;
-  height: 52px;
+  height: 4.5rem;
 }
 
 .logoLink {
@@ -33,41 +33,85 @@
 
 .links {
   display: flex;
-  gap: 2.5rem;
+  gap: 0.25rem;
   list-style: none;
   margin: 0 auto;
 }
 
 .links a {
-  font-size: 0.82rem;
-  font-weight: 400;
-  color: #1d1d1f;
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  color: #6e6e73;
   text-decoration: none;
-  opacity: 0.8;
-  transition: opacity 0.2s;
+  transition: color 0.15s;
 }
 
 .links a:hover {
-  opacity: 1;
+  color: #1d1d1f;
 }
 
 .ctaBtn {
   margin-left: auto;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1d1d1f;
   background: #FE7131;
-  padding: 0.45rem 1.1rem;
-  border-radius: 980px;
+  padding: 0 1.25rem;
+  border-radius: 10px;
   text-decoration: none;
   transition: all 0.25s ease;
   white-space: nowrap;
 }
 
 .ctaBtn:hover {
-  background: #e0601e;
-  transform: scale(1.03);
+  background: #1d1d1f;
+  color: #fff;
 }
+
+/* ── Dropdowns ───────────────────────────────────── */
+.menuItem { position: relative; }
+.menuBtn {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  height: 2.5rem; padding: 0 1rem; border: 0; background: none; cursor: pointer;
+  border-radius: 10px; font: inherit; font-size: 0.9375rem; color: #6e6e73;
+  transition: color 0.15s;
+}
+.menuBtn:hover, .menuBtn[aria-expanded='true'] { color: #1d1d1f; }
+.chev { font-size: 0.65rem; }
+.panel {
+  position: absolute; top: 100%; left: 0; min-width: 16rem;
+  background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 20px 40px -30px rgba(0,0,0,0.35);
+}
+.panelBlurb { padding: 1rem 1.5rem; font-size: 0.875rem; color: #6e6e73; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.links .panelLink { display: flex; height: auto; border-radius: 0; padding: 0.75rem 1.5rem; font-size: 0.9375rem; color: #1d1d1f; }
+.links .panelLink:hover { background: #f5f5f7; }
+.links .panelAll {
+  display: flex; height: auto; border-radius: 0; padding: 0.875rem 1.5rem; font-size: 0.875rem; font-weight: 500;
+  color: #1d1d1f; background: #f5f5f7; border-top: 1px solid rgba(0,0,0,0.08);
+}
+.links .panelAll:hover { color: #FE7131; }
+
+/* ── Work dropdown cards ─────────────────────────── */
+.menuItem.wide { position: static; }
+.panelWide { left: 0; right: 0; width: 100%; min-width: 0; border-radius: 0 0 16px 16px; border-left: 0; border-right: 0; background: #fff; }
+.panelWide .panelBlurb { padding-inline: 0; }
+.panelWide .panelAll { padding-inline: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; padding: .75rem 0; }
+.links .card { display: flex; flex-direction: column; align-items: flex-start; height: auto; gap: .5rem; padding: 1rem; border-radius: 12px; text-decoration: none; }
+.links .card:hover { background: #f5f5f7; }
+.cardLogo { position: relative; width: 2.75rem; height: 2.75rem; border-radius: 10px; background: #f5f5f7; border: 1px solid rgba(0,0,0,.08); overflow: hidden; }
+.cardLogoImg { object-fit: contain; padding: 5px; }
+.cardName { display: flex; align-items: center; gap: .5rem; font-size: 1rem; font-weight: 700; color: #1d1d1f; }
+.cardTag { padding: .125rem .5rem; border-radius: 99px; background: #f5f5f7; font-size: .625rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6e6e73; }
+.cardDesc { font-size: .875rem; line-height: 1.5; color: #6e6e73; white-space: normal; }
 
 /* ── Burger ──────────────────────────────────────── */
 .burger {
@@ -91,48 +135,17 @@
 }
 
 /* ── Mobile menu ─────────────────────────────────── */
-.mobileMenu {
-  position: absolute;
-  top: 52px;
-  left: 0;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-top: 1px solid rgba(0,0,0,0.06);
-  padding: 1.5rem 2rem 2rem;
-}
-
-.mobileLinks {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  margin-bottom: 2rem;
-}
-
-.mobileLinks a {
-  display: block;
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: #1d1d1f;
-  text-decoration: none;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
-}
-
-.mobileSocials {
-  display: flex;
-  gap: 1rem;
-  font-size: 1.4rem;
-  color: #6e6e73;
-}
-
-.mobileSocials a {
-  color: #6e6e73;
-  transition: color 0.2s;
-}
-
+.mobileMenu { position: fixed; top: 4.5rem; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid rgba(0,0,0,.08); display: flex; flex-direction: column; }
+.mobileScroll { flex: 1; overflow-y: auto; padding: 0 1.25rem 1.5rem; }
+.msec { padding: 1.5rem 0; border-bottom: 1px solid rgba(0,0,0,.08); display: flex; flex-direction: column; }
+.msec h2 { color: #6e6e73; margin-bottom: .75rem; }
+.mrow { display: flex; align-items: center; gap: .875rem; padding: .625rem 0; font-size: 1.0625rem; font-weight: 600; color: #1d1d1f; text-decoration: none; }
+.mlogo { position: relative; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 10px; background: #f5f5f7; border: 1px solid rgba(0,0,0,.08); overflow: hidden; }
+.mall { margin-top: .75rem; font-size: .9375rem; font-weight: 600; color: #1d1d1f; text-decoration: none; }
+.mlink { padding: .625rem 0; font-size: 1.0625rem; color: #1d1d1f; text-decoration: none; }
+.mcta { padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(0,0,0,.08); background: #fff; }
+.mobileSocials { display: flex; gap: 1.25rem; padding-top: 1.5rem; font-size: 1.4rem; color: #6e6e73; }
+.mobileSocials a { color: #6e6e73; transition: color .2s; }
 .mobileSocials a:hover { color: #FE7131; }
 
 @media screen and (max-width: 860px) {

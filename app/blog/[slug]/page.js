@@ -2,9 +2,9 @@ import Nav from '@/components/common/nav/nav'
 import Footer from '@/components/common/footer/index'
 import Link from 'next/link'
 import style from '@/components/blog/post.module.css'
-import { API } from '@/utils/api'
+import { BLOG_API } from '@/utils/api'
 
-const apiBase = `${API}/blog`
+const apiBase = `${BLOG_API}/blog`
 
 async function getPost(slug) {
   try {
@@ -18,9 +18,9 @@ async function getPost(slug) {
 
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug)
-  if (!post) return { title: 'Post not found | SolveX' }
+  if (!post) return { title: 'Post not found | solveX' }
   return {
-    title: `${post.title} | SolveX Blog`,
+    title: `${post.title} | solveX Blog`,
     description: post.excerpt,
   }
 }

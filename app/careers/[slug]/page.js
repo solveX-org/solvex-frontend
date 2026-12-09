@@ -4,9 +4,9 @@ import Link from 'next/link'
 import ApplyForm from '@/components/careers/ApplyForm'
 import { TYPE_LABELS } from '@/components/careers/JobCard'
 import style from '@/components/careers/careers.module.css'
-import { API } from '@/utils/api'
+import { CAREERS_API } from '@/utils/api'
 
-const apiBase = `${API}/careers`
+const apiBase = `${CAREERS_API}/careers`
 
 async function getJob(slug) {
   try {
@@ -20,8 +20,8 @@ async function getJob(slug) {
 
 export async function generateMetadata({ params }) {
   const job = await getJob(params.slug)
-  if (!job) return { title: 'Role not found | SolveX' }
-  return { title: `${job.title} | SolveX Careers`, description: job.summary }
+  if (!job) return { title: 'Role not found | solveX' }
+  return { title: `${job.title} | solveX Careers`, description: job.summary }
 }
 
 export default async function JobPage({ params }) {
