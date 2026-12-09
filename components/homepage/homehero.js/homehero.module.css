@@ -59,7 +59,7 @@
 
 .heading {
   margin-top: 2rem;
-  font-size: clamp(2.75rem, 5.4vw, 4.5rem);
+  font-size: clamp(2.25rem, 5.4vw, 4.5rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -98,6 +98,7 @@
 .imgImage { object-fit: contain; object-position: center; }
 
 @media (max-width: 1023px) {
+  .inner { grid-template-columns: 1fr; column-gap: 0; }
   .textCol, .mock { grid-column: 1 / -1; }
   .inner { padding-top: 7.5rem; padding-bottom: 4rem; }
 }

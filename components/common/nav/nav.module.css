@@ -15,6 +15,9 @@
   border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
+/* No backdrop-filter here: it would make the fixed mobile menu size to the header. */
+.open { background: #fff; border-bottom-color: rgba(0, 0, 0, 0.08); }
+
 .inner {
   display: flex;
   align-items: center;
