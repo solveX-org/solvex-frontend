@@ -28,7 +28,7 @@ function ContactUs() {
   const [isSent, setIsSent] = useState(false)
   const [error, setError] = useState('')
 
-  const initialValues = { first_name: '', last_name: '', email: '', message: '' }
+  const initialValues = { first_name: '', last_name: '', email: '', message: '', website: '' }
 
   const validationSchema = Yup.object().shape({
     first_name: Yup.string().required('First name is required'),
@@ -76,6 +76,10 @@ function ContactUs() {
               onSubmit={handleSubmit}>
               {({ isSubmitting }) => (
                 <Form className={style.form}>
+                  {/* Honeypot: hidden from people, bots tend to fill it */}
+                  <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden>
+                    <label>Website<Field name='website' tabIndex={-1} autoComplete='off' /></label>
+                  </div>
                   <div className={style.row}>
                     <div className={style.field}>
                       <label className={style.label}>First Name</label>
